@@ -1,0 +1,11 @@
+---
+apiVersion: cilium.io/v2alpha1
+kind: CiliumLoadBalancerIPPool
+metadata:
+  name: lb-service-pool
+spec:
+  blocks:
+  - cidr: 10.0.20.1/24
+  serviceSelector:
+    matchLabels:
+      bgp: active

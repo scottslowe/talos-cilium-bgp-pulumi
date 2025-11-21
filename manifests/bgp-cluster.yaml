@@ -1,0 +1,19 @@
+---
+apiVersion: cilium.io/v2
+kind: CiliumBGPClusterConfig
+metadata:
+  name: cilium-vpc-rs
+spec:
+  nodeSelector:
+    matchLabels:
+      peering: active
+  bgpInstances:
+    - name: "instance-65001"
+      localASN: 65001
+      localPort: 179
+      peers:
+        - name: "peer-65534-vpc-rs"
+          peerASN: 65534
+          peerAddress: 1.1.1.1
+          peerConfigRef:
+            name: "vpc-rs-peer"
